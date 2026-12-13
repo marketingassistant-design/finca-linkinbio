@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finca Real Estate | Links</title>
+<meta name="description" content="Finca Real Estate. Alba Navarro & Team. Buying and selling homes in Grant County, Washington.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Questrial&display=swap" rel="stylesheet">
+<style>
+  /* Finca brand colors (Flodesk brand settings + brand gradient #ffce81 to #ff7a3c) */
+  :root{
+    --orange:#ff7a3c; --peach:#ffce81; --charcoal:#1e1e1b; --gray:#3b3b3b;
+    --glass: rgba(255,255,255,.24);
+    --glass-hover: rgba(255,255,255,.36);
+    --glass-border: rgba(255,255,255,.65);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    font-family: Questrial, system-ui, sans-serif;
+    color: var(--charcoal);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    background: #ffffff;
+  }
+
+  /* Page gradient: white behind the photo, melting into Finca orange */
+  .bg{
+    position: fixed; inset: 0; z-index: 0;
+    background: linear-gradient(to bottom,
+      #ffffff 0%, #ffffff 22%, #fff3e3 38%, var(--peach) 62%, var(--orange) 100%);
+  }
+
+  /* Team photo: fixed at the top, fades out into the gradient on scroll */
+  .hero{
+    position: fixed; top: 0; left: 50%; z-index: 1;
+    width: min(100%, 460px); height: 366px;
+    transform: translateX(-50%);
+    display: flex; align-items: flex-end; justify-content: center;
+    pointer-events: none;
+    will-change: opacity, transform, filter;
+  }
+  .hero img{
+    width: 100%; height: auto; max-height: 366px; object-fit: contain; object-position: bottom;
+  }
+
+  .top-btn{
+    position: fixed; top: 14px; z-index: 4;
+    width: 44px; height: 44px; border-radius: 14px;
+    background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.9);
+    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    display:flex; align-items:center; justify-content:center; color: var(--charcoal);
+    cursor: pointer; box-shadow: 0 4px 14px rgba(30,30,27,.08);
+  }
+  .top-btn.left{left: max(14px, calc(50% - 216px))}
+  .top-btn.right{right: max(14px, calc(50% - 216px))}
+
+  .page{
+    position: relative; z-index: 2;
+    max-width: 460px; margin: 0 auto;
+    padding: 372px 18px 72px;
+    display:flex; flex-direction:column; align-items:center; text-align:center;
+  }
+
+  .brand{font-family:'Bebas Neue', sans-serif; font-weight:400; line-height:.9; letter-spacing:4px; font-size:58px; margin:0}
+  .brand small{display:block; font-size:18px; letter-spacing:8px; margin-top:4px}
+  .tag{margin:12px 0 0; font-size:15px; color: var(--gray)}
+  .tag + .tag{margin-top:4px}
+
+  .social{display:flex; gap:16px; margin:16px 0 24px}
+  .social a{
+    width:46px; height:46px; display:flex; align-items:center; justify-content:center;
+    color: var(--charcoal); border-radius:50%;
+    background: var(--glass); border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  }
+  .social a:hover{background: var(--glass-hover)}
+
+  .links{width:100%; display:flex; flex-direction:column; gap:12px}
+  .link{
+    display:flex; align-items:center; gap:12px;
+    min-height:66px; padding:8px 14px 8px 8px; border-radius:18px;
+    background-color: var(--glass);
+    background-image: linear-gradient(135deg, rgba(255,255,255,.42) 0%, rgba(255,255,255,.08) 55%, rgba(255,255,255,.18) 100%);
+    border: 1px solid var(--glass-border);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -1px 0 rgba(255,255,255,.12), 0 8px 24px rgba(30,30,27,.10);
+    backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    color: var(--charcoal); text-decoration:none; font-size:15px; line-height:1.3;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .link:hover{background-color: var(--glass-hover); transform: translateY(-1px)}
+  .link:focus-visible, .social a:focus-visible{outline:2px solid var(--charcoal); outline-offset:3px}
+  .thumb{
+    width:50px; height:50px; flex-shrink:0; border-radius:12px;
+    background: rgba(255,255,255,.85); color: var(--charcoal);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .thumb.dark{background: var(--charcoal); color: var(--orange)}
+  .thumb.empty{background:none}
+  .link span{flex:1}
+  .link .dots{flex:0 0 18px; opacity:.6}
+
+  footer{margin-top:28px; font-size:12px; color: var(--charcoal); line-height:1.6}
+
+  @media (prefers-reduced-motion: reduce){ .hero{transition:none} .link{transition:none} }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<div class="hero" id="hero">
+  <img src="alba-photo.webp" alt="Alba Navarro, Designated Broker and Owner of Finca Real Estate" width="900" height="842">
+</div>
+
+<a class="top-btn left" href="https://www.fincasignature.com/" aria-label="Finca Real Estate website">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+</a>
+<button class="top-btn right" type="button" id="shareBtn" aria-label="Copy link">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>
+</button>
+
+<main class="page">
+  <h1 class="brand">FINCA<small>REAL ESTATE</small></h1>
+  <p class="tag">Alba Navarro &amp; Team · Se habla español</p>
+  <p class="tag">Invested in your success ↓</p>
+
+  <nav class="social" aria-label="Social media">
+    <a href="https://www.instagram.com/fincarealestate" aria-label="Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>
+    </a>
+    <a href="https://facebook.com/albaxrealestate" aria-label="Facebook">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V9H7v3.5h2V21h3.5v-8.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15z"/></svg>
+    </a>
+  </nav>
+
+  <div class="links">
+    <!-- Swap each href marked # for the real link -->
+    <a class="link" href="#REVIEWS-LINK">
+      <div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></div>
+      <span>Read Our Client Reviews</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+    <a class="link" href="https://www.fincasignature.com/property-search/search-form/">
+      <div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div>
+      <span>Search Homes For Sale in Grant County</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+    <a class="link" href="https://www.fincasignature.com/sellers/free-market-analysis/">
+      <div class="thumb"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div>
+      <span>What's My Home Worth?</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+    <a class="link" href="#SELLER-GUIDE-FLODESK-FORM">
+      <div class="thumb dark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></div>
+      <span>Thinking About Selling? START HERE.</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+    <a class="link" href="#BUYER-GUIDE-FLODESK-FORM">
+      <div class="thumb dark"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9"/><path d="M17 6l3 3"/></svg></div>
+      <span>Thinking About Buying? START HERE.</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+    <a class="link" href="https://fincarealestate.myflodesk.com/monthlynewsletter">
+      <div class="thumb empty"></div>
+      <span>Sign Up For Our Monthly Newsletter!</span>
+      <svg class="dots" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="12" cy="19" r="1.6"/></svg>
+    </a>
+  </div>
+
+  <footer>Finca Real Estate · 1418 S Pioneer Way Suite E, Moses Lake, WA</footer>
+</main>
+
+<script>
+  // Fade the team photo into the gradient as the page scrolls
+  const hero = document.getElementById('hero');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking = false;
+  function update(){
+    const y = window.scrollY || 0;
+    const p = Math.min(y / 360, 1);           // 0 at top, 1 when fully faded
+    hero.style.opacity = (1 - p).toFixed(3);
+    if (!reduce){
+      hero.style.transform = `translateX(-50%) translateY(${(-y * 0.25).toFixed(1)}px) scale(${(1 - p * 0.04).toFixed(3)})`;
+      hero.style.filter = `blur(${(p * 6).toFixed(2)}px)`;
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  update();
+
+  // Copy page link
+  document.getElementById('shareBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(location.href.split('#')[0]); } catch (e) {}
+  });
+</script>
+</body>
+</html>
