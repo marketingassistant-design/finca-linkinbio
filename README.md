@@ -13,5 +13,6 @@ Peça ao Claude a mudança em português (ex.: "troca o link do botão Reviews")
 Cada alteração salva neste repositório vai ao ar em 1 a 2 minutos pelo GitHub Pages.
 
 ## Links pendentes
+- Send Us a Message (botão escondido até existir o formulário full-page no Flodesk)
 - Thinking About Selling? START HERE. (formulário Seller)
 - Thinking About Buying? START HERE. (formulário Buyer)
